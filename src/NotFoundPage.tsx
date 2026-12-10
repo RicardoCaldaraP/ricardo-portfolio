@@ -1,12 +1,14 @@
 import { SvgDefs } from './components/illustrations/SvgDefs';
 import { Character } from './components/character';
 import { Arrow, DashedLine } from './components/illustrations/HandDrawn';
+import { useLang } from './i18n';
 
 /**
  * 404 page — a torn sketchbook page. Same paper aesthetic, same character.
  * Renders when window.location.pathname is not "/" (see App.tsx).
  */
 export function NotFoundPage() {
+  const { t } = useLang();
   return (
     <>
       <SvgDefs />
@@ -15,7 +17,7 @@ export function NotFoundPage() {
           <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-mute">
             <span className="text-ink">Ch.??</span>
             <span className="h-[1px] w-16 bg-ink/25" />
-            <span>a torn page</span>
+            <span>{t({ en: 'a torn page', pt: 'uma página rasgada' })}</span>
           </div>
 
           {/* Torn page illustration */}
@@ -59,11 +61,11 @@ export function NotFoundPage() {
             className="font-display font-black leading-[0.95] tracking-tightest text-ink"
             style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)' }}
           >
-            This page was torn out of the sketchbook.
+            {t({ en: 'This page was torn out of the sketchbook.', pt: 'Esta página foi arrancada do caderno.' })}
           </h1>
 
           <p className="font-hand text-2xl text-ink-soft rotate-[-1deg] max-w-md">
-            Nothing to see here — but there's a whole walk waiting on the front page.
+            {t({ en: "Nothing to see here — but there's a whole walk waiting on the front page.", pt: 'Nada pra ver aqui — mas tem uma caminhada inteira esperando na página inicial.' })}
           </p>
 
           <a
@@ -71,7 +73,7 @@ export function NotFoundPage() {
             className="mt-2 inline-flex items-center gap-3 border-[2px] border-ink bg-paper-light px-6 py-3 font-display text-lg text-ink hover:bg-ink hover:text-paper-light transition-colors"
             style={{ filter: 'url(#hand-wobble)' }}
           >
-            <span>Back to the walk</span>
+            <span>{t({ en: 'Back to the walk', pt: 'Voltar pra caminhada' })}</span>
             <Arrow style={{ width: 40, height: 16 }} />
           </a>
 

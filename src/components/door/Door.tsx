@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { useWorld } from '@/world/WorldContext';
 import type { ChapterId, RoomId } from '@/world/chapters';
 import { sound } from '@/lib/sound';
+import { useLang } from '@/i18n';
 
 interface Props {
   /** Chapter id this door belongs to — used for character-look-at logic. */
@@ -38,6 +39,7 @@ export function Door({
   locked = false,
 }: Props) {
   const { setHoveredDoor, openRoomById } = useWorld();
+  const { t } = useLang();
   const [hover, setHover] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -93,7 +95,7 @@ export function Door({
           }}
         >
           <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-ink/70">
-            {locked ? '' : 'enter'}
+            {locked ? '' : t({ en: 'enter', pt: 'entrar' })}
           </span>
         </div>
 
@@ -179,7 +181,7 @@ export function Door({
       {locked && (
         <div className="absolute inset-x-0 -bottom-6 text-center pointer-events-none">
           <span className="font-hand text-lg text-ink-mute rotate-[-1deg]">
-            (still redrawing this room)
+            {t({ en: '(still redrawing this room)', pt: '(ainda redesenhando esta sala)' })}
           </span>
         </div>
       )}

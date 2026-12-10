@@ -3,6 +3,7 @@ import { projects } from '@/data/projects';
 import { Arrow, DashedLine } from '@/components/illustrations/HandDrawn';
 import { sound } from '@/lib/sound';
 import { MobileSection } from './MobileSection';
+import { useLang } from '@/i18n';
 
 /**
  * Mobile projects — small preview cards that open the full room on tap.
@@ -10,6 +11,7 @@ import { MobileSection } from './MobileSection';
  */
 export function MobileProjects() {
   const { openRoomById } = useWorld();
+  const { t } = useLang();
 
   const enter = () => {
     sound.playDoorOpen();
@@ -17,22 +19,25 @@ export function MobileProjects() {
   };
 
   return (
-    <MobileSection id="projects-section" chapterId="projects" className="py-16 px-6" ariaLabel="Projects">
+    <MobileSection id="projects-section" chapterId="projects" className="py-16 px-6" ariaLabel={t({ en: 'Projects', pt: 'Projetos' })}>
       <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.3em] text-ink-mute">
         <span className="text-ink">Ch.03</span>
         <span className="h-[1px] w-10 bg-ink/25" />
-        <span>work</span>
+        <span>{t({ en: 'work', pt: 'trabalhos' })}</span>
       </div>
 
       <h2
         className="mt-5 font-display font-black leading-[0.9] tracking-tightest text-ink"
         style={{ fontSize: 'clamp(2rem, 10vw, 3.4rem)' }}
       >
-        The <span className="italic font-medium">projects</span> room.
+        {t({
+          en: <>The <span className="italic font-medium">projects</span> room.</>,
+          pt: <>A sala dos <span className="italic font-medium">projetos</span>.</>,
+        })}
       </h2>
 
       <p className="mt-4 font-display text-base text-ink-soft leading-snug">
-        Three small things I built and shipped.
+        {t({ en: 'Four small things I built and shipped.', pt: 'Quatro coisas que eu construí e coloquei no ar.' })}
       </p>
 
       <div className="mt-8 space-y-4">
@@ -55,13 +60,13 @@ export function MobileProjects() {
             )}
             <div className="flex-1 min-w-0">
               <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-ink-mute">
-                0{i + 1} · {p.category}
+                0{i + 1} · {t(p.category)}
               </div>
               <div className="font-display font-black text-lg leading-tight tracking-tightest text-ink truncate">
                 {p.title}
               </div>
               <div className="font-hand text-base text-ink-soft leading-tight rotate-[-1deg]">
-                {p.tagline}
+                {t(p.tagline)}
               </div>
             </div>
             <span className="shrink-0 text-ink-mute text-xl">→</span>
@@ -73,7 +78,7 @@ export function MobileProjects() {
         onClick={enter}
         className="mt-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-ink pointer-events-auto"
       >
-        <span>enter the room</span>
+        <span>{t({ en: 'enter the room', pt: 'entrar na sala' })}</span>
         <Arrow style={{ width: 60, height: 20 }} />
       </button>
 

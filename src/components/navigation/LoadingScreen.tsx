@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useCharacterPreload } from '@/components/character/useCharacterPreload';
+import { useLang } from '@/i18n';
 
 /**
  * Loading gate — held up while every character PNG preloads so the
@@ -8,6 +9,7 @@ import { useCharacterPreload } from '@/components/character/useCharacterPreload'
  */
 export function LoadingScreen() {
   const ready = useCharacterPreload();
+  const { t } = useLang();
   const [visible, setVisible] = useState(true);
   const [mounted, setMounted] = useState(true);
 
@@ -42,7 +44,7 @@ export function LoadingScreen() {
           <div className="absolute inset-y-0 left-0 w-1/3 bg-ink animate-[slide_1.2s_linear_infinite]" />
         </div>
         <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-ink-mute text-center">
-          preparing the sketchbook
+          {t({ en: 'preparing the sketchbook', pt: 'preparando o caderno' })}
         </div>
       </div>
       <style>{`@keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }`}</style>

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useWorld } from '@/world/WorldContext';
 import { sound } from '@/lib/sound';
+import { useLang } from '@/i18n';
 
 interface Props {
   title: string;
@@ -21,6 +22,7 @@ interface Props {
  */
 export function Room({ title, subtitle, chapter, children, tone = 'paper' }: Props) {
   const { closeRoom } = useWorld();
+  const { t } = useLang();
   const [titleCardVisible, setTitleCardVisible] = useState(true);
 
   // Lock body scroll while room is open
@@ -82,10 +84,10 @@ export function Room({ title, subtitle, chapter, children, tone = 'paper' }: Pro
         data-cursor="EXPLORE"
         className="absolute top-6 right-6 md:top-10 md:right-10 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.28em] z-[95] group"
         style={{ color: 'currentColor' }}
-        aria-label="Back to the walk"
+        aria-label={t({ en: 'Back to the walk', pt: 'Voltar pra caminhada' })}
       >
         <span className="hidden md:inline opacity-70 group-hover:opacity-100 transition-opacity">
-          back to the walk
+          {t({ en: 'back to the walk', pt: 'voltar pra caminhada' })}
         </span>
         <span
           className="inline-flex items-center justify-center w-9 h-9 border rounded-full text-lg leading-none transition-colors group-hover:bg-current group-hover:text-paper-light"
@@ -110,7 +112,7 @@ export function Room({ title, subtitle, chapter, children, tone = 'paper' }: Pro
         >
           <div className="text-center animate-[title-in_900ms_var(--easing-out)] px-6">
             <div className="font-mono text-[10px] uppercase tracking-[0.4em] mb-3 md:mb-4" style={{ color: 'currentColor', opacity: 0.65 }}>
-              Room {chapter}
+              {t({ en: 'Room', pt: 'Sala' })} {chapter}
             </div>
             <div
               className="font-display font-black tracking-tightest leading-none"

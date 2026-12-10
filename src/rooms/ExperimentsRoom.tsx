@@ -1,47 +1,42 @@
 import { Room } from './Room';
 import { Character } from '@/components/character';
 import { DashedLine, Spark } from '@/components/illustrations/HandDrawn';
+import { experiments } from '@/data/experiments';
+import { useLang } from '@/i18n';
 
 /**
- * Experiments room — intentionally small. Holds a single Python/Data
- * card today; more entries will slot in as I build them.
+ * Experiments room — intentionally small. Entries live in data/experiments.ts.
  */
 export function ExperimentsRoom() {
+  const { t } = useLang();
   return (
-    <Room title="Experiments" subtitle="a folder of half-drawn ideas" chapter="VI">
+    <Room
+      title={t({ en: 'Experiments', pt: 'Experimentos' })}
+      subtitle={t({ en: 'a folder of half-drawn ideas', pt: 'uma pasta de ideias meio desenhadas' })}
+      chapter="VI"
+    >
       <div className="relative w-full h-full flex flex-col">
         <div className="px-8 md:px-14 flex items-center gap-4 mt-2">
           <DashedLine style={{ width: 120, height: 4 }} />
           <p className="font-hand text-2xl text-ink-soft rotate-[-1.5deg]">
-            small things · one at a time
+            {t({ en: 'small things · one at a time', pt: 'coisas pequenas · uma de cada vez' })}
           </p>
         </div>
 
         <div className="flex-1 flex items-center justify-center px-8 md:px-14 pb-32">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 w-full max-w-6xl">
-            <ExperimentCard
-              tag="01 · data"
-              title="Python + Pandas"
-              body="Small experiments involving data cleaning, transformation and analysis using Python and Pandas — the quiet work that makes the interesting work possible."
-              stack={['Python', 'Pandas', 'CSV', 'Jupyter']}
-              status="ongoing"
-            />
-            <ExperimentCard
-              tag="02 · ??"
-              title="soon"
-              body="A slot waiting to be filled — an animation experiment, a small tool, a browser API poke, something worth sharing."
-              stack={[]}
-              status="planned"
-              muted
-            />
-            <ExperimentCard
-              tag="03 · ??"
-              title="soon"
-              body="Same as above — kept honest. When something is worth showing, it lands here."
-              stack={[]}
-              status="planned"
-              muted
-            />
+            {experiments.map((e) => (
+              <ExperimentCard
+                key={e.tag.en}
+                tag={t(e.tag)}
+                title={t(e.title)}
+                body={t(e.body)}
+                stack={e.stack}
+                status={t(e.status)}
+                note={e.note ? t(e.note) : undefined}
+                muted={e.muted}
+              />
+            ))}
           </div>
         </div>
 
@@ -62,10 +57,11 @@ interface CardProps {
   body: string;
   stack: readonly string[];
   status: string;
+  note?: string;
   muted?: boolean;
 }
 
-function ExperimentCard({ tag, title, body, stack, status, muted }: CardProps) {
+function ExperimentCard({ tag, title, body, stack, status, note, muted }: CardProps) {
   return (
     <div
       className={`relative border-[2px] ${muted ? 'border-ink/30' : 'border-ink'} bg-paper-light p-6 flex flex-col gap-4`}
@@ -99,10 +95,10 @@ function ExperimentCard({ tag, title, body, stack, status, muted }: CardProps) {
       <p className={`font-display text-base leading-snug ${muted ? 'text-ink-mute' : 'text-ink-soft'}`}>
         {body}
       </p>
-      {!muted && (
+      {!muted && note && (
         <div className="mt-auto flex items-center gap-2 font-hand text-lg text-ink-soft rotate-[-1deg]">
           <Spark style={{ width: 16, height: 16 }} />
-          <span>the quiet work.</span>
+          <span>{note}</span>
         </div>
       )}
     </div>

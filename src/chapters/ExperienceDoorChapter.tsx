@@ -2,26 +2,33 @@ import { Chapter } from '@/world/Chapter';
 import { Door } from '@/components/door/Door';
 import { Arrow } from '@/components/illustrations/HandDrawn';
 import { experience } from '@/data/experience';
+import { useLang } from '@/i18n';
 
 export function ExperienceDoorChapter() {
+  const { t } = useLang();
   return (
     <Chapter id="experience" className="relative">
       <div className="absolute top-[9vh] left-[6vw] flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-mute">
         <span className="text-ink">Ch.04</span>
         <span className="h-[1px] w-16 bg-ink/25" />
-        <span className="hidden md:inline">the timeline</span>
+        <span className="hidden md:inline">{t({ en: 'the timeline', pt: 'a linha do tempo' })}</span>
       </div>
 
       <h2
         className="absolute left-[6vw] top-[16vh] font-display font-black leading-[0.9] tracking-tightest text-ink max-w-[80vw] md:max-w-[36vw]"
         style={{ fontSize: 'clamp(2.2rem, 6vw, 5rem)' }}
       >
-        Where <span className="italic font-medium">I've been.</span>
+        {t({
+          en: <>Where <span className="italic font-medium">I've been.</span></>,
+          pt: <>Por onde <span className="italic font-medium">eu passei.</span></>,
+        })}
       </h2>
 
       <p className="hidden md:block absolute left-[6vw] top-[42vh] max-w-[28vw] font-display text-base md:text-lg text-ink-soft">
-        A short walk through three stops — from a first IT job to the
-        Vale internship I hold today.
+        {t({
+          en: 'A short walk through three stops — from a first IT job to the Vale internship I hold today.',
+          pt: 'Uma caminhada curta por três paradas — do primeiro emprego em TI ao estágio na Vale, onde estou hoje.',
+        })}
       </p>
 
       {/* Preview trio — the three company badges pinned beside the door */}
@@ -66,12 +73,12 @@ export function ExperienceDoorChapter() {
           chapterId="experience"
           roomId="experience"
           number="Sala 04"
-          label="Experience"
-          hoursHint="chronological"
+          label={t({ en: 'Experience', pt: 'Experiência' })}
+          hoursHint={t({ en: 'chronological', pt: 'em ordem' })}
           hoverHint={
             <div className="w-44">
               <p className="font-hand text-2xl text-ink-soft leading-tight rotate-[-2deg]">
-                walk the timeline
+                {t({ en: 'walk the timeline', pt: 'ande pela linha do tempo' })}
                 <br /> Crea → Nexa → Vale
               </p>
               <Arrow style={{ width: 80, height: 24, transform: 'rotate(160deg) translate(20px, 8px)' }} />

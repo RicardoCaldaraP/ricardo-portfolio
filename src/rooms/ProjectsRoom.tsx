@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Room } from './Room';
-import { projects, type Project } from '@/data/projects';
+import { projects, statusLabel, type Project } from '@/data/projects';
+import { useLang } from '@/i18n';
 import { Character } from '@/components/character';
 import { Arrow, DashedLine } from '@/components/illustrations/HandDrawn';
 
@@ -13,18 +14,23 @@ import { Arrow, DashedLine } from '@/components/illustrations/HandDrawn';
 export function ProjectsRoom() {
   const [expanded, setExpanded] = useState<Project['slug'] | null>(null);
   const currentProject = expanded ? projects.find((p) => p.slug === expanded) ?? null : null;
+  const { t } = useLang();
 
   return (
-    <Room title="Projects" subtitle="three small products" chapter="III">
+    <Room
+      title={t({ en: 'Projects', pt: 'Projetos' })}
+      subtitle={t({ en: 'four small products', pt: 'quatro pequenos produtos' })}
+      chapter="III"
+    >
       <div data-lenis-prevent className="relative w-full h-full flex flex-col overflow-y-auto">
         <div className="px-6 md:px-14 flex items-center gap-4 mt-2">
           <DashedLine style={{ width: 120, height: 4 }} />
           <p className="font-hand text-xl md:text-2xl text-ink-soft rotate-[-1.5deg]">
-            hover · click · open
+            {t({ en: 'hover · click · open', pt: 'passe o mouse · clique · abra' })}
           </p>
         </div>
 
-        <div className="flex-1 flex flex-col md:flex-row items-center md:items-end justify-around gap-12 md:gap-6 px-6 md:px-14 pt-8 md:pt-0 pb-24 md:pb-32">
+        <div className="flex-1 flex flex-col md:flex-row items-center md:items-end justify-around gap-12 md:gap-6 px-6 md:pl-14 md:pr-48 pt-8 md:pt-0 pb-24 md:pb-32">
           {projects.map((p, i) => (
             <Station
               key={p.slug}
@@ -55,10 +61,11 @@ interface StationProps {
 }
 
 function Station({ project, index, onOpen }: StationProps) {
+  const { t } = useLang();
   return (
-    <div className="relative flex flex-col items-center max-w-[380px] w-full">
-      <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute mb-3">
-        · 0{index + 1} · {project.category}
+    <div className="relative flex flex-col items-center max-w-[380px] md:max-w-[300px] w-full">
+      <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute mb-3 text-center">
+        · 0{index + 1} · {t(project.category)}
       </div>
 
       <button
@@ -69,16 +76,17 @@ function Station({ project, index, onOpen }: StationProps) {
         {project.slug === 'cineza' && <CrtFrame image={project.image} />}
         {project.slug === 'bleek' && <SheetFrame image={project.image} />}
         {project.slug === 'lenshigor' && <ViewfinderFrame image={project.image} />}
+        {project.slug === 'concurso-capixaba' && <BoardFrame image={project.image} />}
       </button>
 
       <h3
         className="mt-4 font-display font-black text-ink leading-none tracking-tightest text-center"
-        style={{ fontSize: 40 }}
+        style={{ fontSize: 'clamp(1.8rem, 2.6vw, 2.5rem)' }}
       >
         {project.title}
       </h3>
       <p className="mt-2 font-hand text-2xl text-ink-soft rotate-[-1.5deg] text-center">
-        {project.tagline}
+        {t(project.tagline)}
       </p>
 
       <ul className="mt-4 flex flex-wrap justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">
@@ -96,7 +104,7 @@ function Station({ project, index, onOpen }: StationProps) {
           data-cursor="OPEN"
           className="pointer-events-auto hover:text-ink transition-colors"
         >
-          open details
+          {t({ en: 'open details', pt: 'ver detalhes' })}
         </button>
       </div>
     </div>
@@ -262,11 +270,60 @@ function ViewfinderFrame({ image }: { image: string | null }) {
   );
 }
 
+function BoardFrame({ image }: { image: string | null }) {
+  return (
+    <div
+      className="relative aspect-[4/3] w-full transition-transform duration-300 group-hover:-translate-y-1"
+      style={{ filter: 'url(#hand-wobble)' }}
+    >
+      {/* Notice board — a cork board with a pinned "edital" */}
+      <svg viewBox="0 0 340 260" className="absolute inset-0 w-full h-full">
+        {/* Wall hook + string */}
+        <path d="M 120 28 L 170 4 L 220 28" stroke="#141210" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <circle cx="170" cy="4" r="3" fill="#141210" />
+        {/* Wooden frame */}
+        <rect x="10" y="26" width="320" height="226" rx="4" fill="#faf6ea" stroke="#141210" strokeWidth="2.5" />
+        <rect x="20" y="36" width="300" height="206" fill="#e9dcc0" stroke="#141210" strokeWidth="1.2" />
+        {/* Little notes pinned around the main sheet */}
+        <rect x="262" y="176" width="46" height="34" fill="#faf6ea" stroke="#141210" strokeWidth="1" transform="rotate(6 285 193)" />
+        <line x1="268" y1="188" x2="300" y2="190" stroke="#141210" strokeOpacity="0.4" strokeWidth="1" />
+        <line x1="268" y1="196" x2="294" y2="198" stroke="#141210" strokeOpacity="0.4" strokeWidth="1" />
+        <rect x="262" y="50" width="44" height="40" fill="#e8c85b" opacity="0.9" stroke="#141210" strokeWidth="1" transform="rotate(-5 284 70)" />
+        <text x="284" y="74" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="8" fill="#141210" transform="rotate(-5 284 70)">ES</text>
+        {/* Pins */}
+        <circle cx="140" cy="44" r="4.5" fill="#c94a3b" stroke="#141210" strokeWidth="1" />
+        <circle cx="285" cy="52" r="3.5" fill="#c94a3b" stroke="#141210" strokeWidth="1" />
+      </svg>
+      {image && (
+        <div
+          className="absolute overflow-hidden bg-white"
+          style={{
+            top: '17%',
+            left: '9%',
+            width: '66%',
+            height: '72%',
+            border: '1.5px solid #141210',
+            transform: 'rotate(-1.2deg)',
+          }}
+        >
+          <img
+            src={image}
+            alt="Concurso Capixaba screenshot"
+            className="w-full h-full object-cover object-left-top"
+            draggable={false}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 function DetailPanel({ project, onClose }: { project: Project; onClose: () => void }) {
+  const { t } = useLang();
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 md:p-12">
       <button
-        aria-label="Close detail"
+        aria-label={t({ en: 'Close detail', pt: 'Fechar detalhes' })}
         onClick={onClose}
         data-cursor="EXPLORE"
         className="absolute inset-0 bg-paper/90 backdrop-blur-sm animate-[fade_240ms_var(--easing-out)]"
@@ -280,7 +337,7 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
           <div className="flex items-start justify-between gap-6">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute">
-                {project.category} · {project.year} · {project.status}
+                {t(project.category)} · {project.year} · {t(statusLabel[project.status])}
               </div>
               <h3
                 className="font-display font-black text-ink leading-none tracking-tightest mt-3"
@@ -289,14 +346,14 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
                 {project.title}
               </h3>
               <p className="font-hand text-2xl md:text-3xl text-ink-soft rotate-[-1.5deg] mt-3">
-                {project.tagline}
+                {t(project.tagline)}
               </p>
             </div>
             <button
               onClick={onClose}
               data-cursor="EXPLORE"
               className="text-3xl font-display leading-none w-10 h-10 border border-ink flex items-center justify-center shrink-0"
-              aria-label="Close"
+              aria-label={t({ en: 'Close', pt: 'Fechar' })}
             >
               ×
             </button>
@@ -318,13 +375,13 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
           )}
 
           <p className="mt-6 font-display text-base md:text-lg text-ink-soft max-w-3xl leading-snug">
-            {project.description}
+            {t(project.description)}
           </p>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute mb-2">
-                technologies
+                {t({ en: 'technologies', pt: 'tecnologias' })}
               </div>
               <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
                 {project.technologies.length ? (
@@ -335,17 +392,17 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
                   ))
                 ) : (
                   <span className="font-hand text-lg text-ink-mute rotate-[-1deg]">
-                    stack not disclosed
+                    {t({ en: 'stack not disclosed', pt: 'tecnologias não divulgadas' })}
                   </span>
                 )}
               </div>
             </div>
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute mb-2">
-                features
+                {t({ en: 'features', pt: 'funcionalidades' })}
               </div>
               <ul className="space-y-1 font-mono text-[11px] text-ink-soft">
-                {project.features.map((f) => (
+                {t(project.features).map((f) => (
                   <li key={f} className="flex gap-2">
                     <span className="text-ink">·</span>
                     <span>{f}</span>
@@ -375,12 +432,17 @@ function DetailPanel({ project, onClose }: { project: Project; onClose: () => vo
                 data-cursor="OPEN"
                 className="bg-ink text-paper-light px-4 py-2 hover:bg-ink-soft transition-colors"
               >
-                Live ↗
+                {t({ en: 'Live', pt: 'Ver no ar' })} ↗
               </a>
             )}
             {!project.live && project.status === 'archived' && (
               <span className="font-hand text-lg text-ink-mute rotate-[-1deg]">
-                (no longer live)
+                {t({ en: '(no longer live)', pt: '(não está mais no ar)' })}
+              </span>
+            )}
+            {!project.github && project.live && (
+              <span className="font-hand text-lg text-ink-mute rotate-[-1deg] normal-case tracking-normal">
+                {t({ en: '(code in a private repo)', pt: '(código em repositório privado)' })}
               </span>
             )}
           </div>

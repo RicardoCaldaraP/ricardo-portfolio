@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useWorld } from '@/world/WorldContext';
+import { useLang, LangToggle } from '@/i18n';
 
 const LINKS = [
-  { href: '#projects-section', label: 'Projects' },
-  { href: '#experience-section', label: 'Experience' },
-  { href: '#skills-section', label: 'Skills' },
-  { href: '#contact-section', label: 'Contact' },
+  { href: '#projects-section', label: { en: 'Projects', pt: 'Projetos' } },
+  { href: '#experience-section', label: { en: 'Experience', pt: 'Experiência' } },
+  { href: '#skills-section', label: { en: 'Skills', pt: 'Habilidades' } },
+  { href: '#contact-section', label: { en: 'Contact', pt: 'Contato' } },
 ];
 
 /**
@@ -14,6 +15,7 @@ const LINKS = [
  */
 export function MobileNav() {
   const { closeRoom, openRoom } = useWorld();
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -47,17 +49,19 @@ export function MobileNav() {
           <button
             onClick={goHome}
             className="flex items-center gap-2 font-display font-bold text-base tracking-tight text-ink"
-            aria-label="Home"
+            aria-label={t({ en: 'Home', pt: 'Início' })}
           >
             <span className="inline-block h-5 w-5 rounded-full border-[1.5px] border-ink" />
             Ricardo
           </button>
 
+          <div className="flex items-center gap-3">
+          <LangToggle />
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             className="flex flex-col items-end gap-[5px] p-2"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? t({ en: 'Close menu', pt: 'Fechar menu' }) : t({ en: 'Open menu', pt: 'Abrir menu' })}
             aria-expanded={open}
           >
             <span
@@ -68,6 +72,7 @@ export function MobileNav() {
               className={`block h-[1.5px] bg-ink transition-all ${open ? 'w-6 -rotate-45 -translate-y-[7px]' : 'w-5'}`}
             />
           </button>
+          </div>
         </div>
       </header>
 
@@ -87,7 +92,7 @@ export function MobileNav() {
               onClick={() => goTo(link.href)}
               className="font-display font-black text-4xl leading-none tracking-tightest text-ink text-left"
             >
-              {link.label}
+              {t(link.label)}
             </button>
           ))}
         </nav>

@@ -1,24 +1,26 @@
 import { site } from '@/data/site';
 import { StraightArrow, DashedLine } from '@/components/illustrations/HandDrawn';
 import { MobileSection } from './MobileSection';
+import { useLang } from '@/i18n';
 
 export function MobileResume() {
-  const href = site.resume.href;
+  const { t } = useLang();
+  const href = site.resume.href ? t(site.resume.href) : null;
   const ready = href !== null;
 
   return (
-    <MobileSection chapterId="resume" className="py-16 px-6" ariaLabel="Resume">
+    <MobileSection chapterId="resume" className="py-16 px-6" ariaLabel={t({ en: 'Resume', pt: 'Currículo' })}>
       <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.3em] text-ink-mute">
         <span className="text-ink">Ch.08</span>
         <span className="h-[1px] w-10 bg-ink/25" />
-        <span>paper</span>
+        <span>{t({ en: 'paper', pt: 'papel' })}</span>
       </div>
 
       <h2
         className="mt-5 font-display font-black leading-[0.9] tracking-tightest text-ink text-center"
         style={{ fontSize: 'clamp(1.8rem, 8vw, 2.6rem)' }}
       >
-        Read the paper version.
+        {t({ en: 'Read the paper version.', pt: 'Leia a versão em papel.' })}
       </h2>
 
       <div className="mt-8 relative">
@@ -33,15 +35,15 @@ export function MobileResume() {
           style={{ filter: 'url(#hand-wobble)' }}
         >
           <div className="font-mono text-[9px] uppercase tracking-[0.28em] text-ink-mute">
-            curriculum
+            {t({ en: 'curriculum', pt: 'currículo' })}
           </div>
           <div className="font-display text-xl text-ink leading-snug">
             Ricardo Caldara Pinto
           </div>
           <div className="font-mono text-[10px] text-ink-soft leading-relaxed">
-            CS · UVV · Vila Velha, ES
+            {t({ en: 'CS', pt: 'CC' })} · UVV · Vila Velha, ES
             <br />
-            intern at Vale — automation & internal tooling.
+            {t({ en: 'intern at Vale — automation & internal tooling.', pt: 'estagiário na Vale — automação e ferramentas internas.' })}
           </div>
 
           <div className="pt-2 grid grid-cols-1 gap-3">
@@ -54,7 +56,7 @@ export function MobileResume() {
                 ready ? 'active:scale-[0.98]' : 'opacity-60'
               }`}
             >
-              <span>View resume</span>
+              <span>{t({ en: 'View resume', pt: 'Ver currículo' })}</span>
               <StraightArrow style={{ width: 44, height: 14 }} />
             </a>
             <a
@@ -65,14 +67,14 @@ export function MobileResume() {
                 ready ? 'active:scale-[0.98]' : 'opacity-60'
               }`}
             >
-              <span>Download CV</span>
+              <span>{t({ en: 'Download CV', pt: 'Baixar currículo' })}</span>
               <StraightArrow color="#faf6ea" style={{ width: 44, height: 14 }} />
             </a>
           </div>
 
           {!ready && (
             <p className="font-hand text-base text-ink-mute rotate-[-1deg]">
-              (still redrawing this one.)
+              {t({ en: '(still redrawing this one.)', pt: '(ainda redesenhando este.)' })}
             </p>
           )}
         </div>

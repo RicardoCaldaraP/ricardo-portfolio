@@ -1,19 +1,20 @@
 import { MobileSection } from './MobileSection';
+import { useLang, type L } from '@/i18n';
 
 interface Stop {
   n: string;
-  title: string;
-  subtitle: string;
-  body: string;
+  title: L;
+  subtitle: L;
+  body: L;
 }
 
 const STOPS: Stop[] = [
-  { n: '01', title: 'Curiosity',   subtitle: 'Robotics & Automation',       body: 'Technical school at IFES — industrial automation and robotics.' },
-  { n: '02', title: 'First IT',    subtitle: 'Learning how things break',    body: 'CREA-ES · users, access, internal systems, day-to-day support.' },
-  { n: '03', title: 'Systems',     subtitle: 'Seeing the bigger picture',    body: 'Nexa · Microsoft 365, Active Directory, endpoints.' },
-  { n: '04', title: 'Automation',  subtitle: 'Making repetitive work disappear', body: 'Vale · Power Apps, SharePoint, Power BI, Power Query, Power Automate.' },
-  { n: '05', title: 'Development', subtitle: 'Building things from scratch', body: 'React, TypeScript, Next.js. Cineza, Bleek, Lenshigor.' },
-  { n: '06', title: 'Next',        subtitle: 'More software. Less repetition.', body: 'Building software that solves real problems.' },
+  { n: '01', title: { en: 'Curiosity', pt: 'Curiosidade' }, subtitle: { en: 'Robotics & Automation', pt: 'Robótica e automação' }, body: { en: 'Technical school at IFES — industrial automation and robotics.', pt: 'Curso técnico no IFES — automação industrial e robótica.' } },
+  { n: '02', title: { en: 'First IT', pt: 'Primeiro emprego em TI' }, subtitle: { en: 'Learning how things break', pt: 'Aprendendo como as coisas quebram' }, body: { en: 'CREA-ES · users, access, internal systems, day-to-day support.', pt: 'CREA-ES · usuários, acessos, sistemas internos, suporte no dia a dia.' } },
+  { n: '03', title: { en: 'Systems', pt: 'Sistemas' }, subtitle: { en: 'Seeing the bigger picture', pt: 'Vendo o todo' }, body: { en: 'Nexa · Microsoft 365, Active Directory, endpoints.', pt: 'Nexa · Microsoft 365, Active Directory, estações de trabalho.' } },
+  { n: '04', title: { en: 'Automation', pt: 'Automação' }, subtitle: { en: 'Making repetitive work disappear', pt: 'Fazendo o trabalho repetitivo sumir' }, body: { en: 'Vale · Power Apps, SharePoint, Power BI, Power Query, Power Automate.', pt: 'Vale · Power Apps, SharePoint, Power BI, Power Query, Power Automate.' } },
+  { n: '05', title: { en: 'Development', pt: 'Desenvolvimento' }, subtitle: { en: 'Building things from scratch', pt: 'Construindo do zero' }, body: { en: 'React, TypeScript, Next.js. Cineza, Bleek, Lenshigor, Concurso Capixaba.', pt: 'React, TypeScript, Next.js. Cineza, Bleek, Lenshigor, Concurso Capixaba.' } },
+  { n: '06', title: { en: 'Next', pt: 'Próximo' }, subtitle: { en: 'More software. Less repetition.', pt: 'Mais software. Menos repetição.' }, body: { en: 'Building software that solves real problems.', pt: 'Construir software que resolve problemas reais.' } },
 ];
 
 /**
@@ -21,21 +22,23 @@ const STOPS: Stop[] = [
  * friendly rewrite of the desktop meandering timeline.
  */
 export function MobileJourney() {
+  const { t } = useLang();
   return (
-    <MobileSection chapterId="journey" className="py-16 px-6" ariaLabel="Journey">
+    <MobileSection chapterId="journey" className="py-16 px-6" ariaLabel={t({ en: 'Journey', pt: 'Trajetória' })}>
       <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.3em] text-ink-mute">
         <span className="text-ink">Ch.07</span>
         <span className="h-[1px] w-10 bg-ink/25" />
-        <span>road so far</span>
+        <span>{t({ en: 'road so far', pt: 'caminho até aqui' })}</span>
       </div>
 
       <h2
         className="mt-5 font-display font-black leading-[0.9] tracking-tightest text-ink"
         style={{ fontSize: 'clamp(2rem, 10vw, 3.4rem)' }}
       >
-        one foot
-        <br />
-        <span className="italic font-medium">in front of the other.</span>
+        {t({
+          en: <>one foot<br /><span className="italic font-medium">in front of the other.</span></>,
+          pt: <>um passo<br /><span className="italic font-medium">de cada vez.</span></>,
+        })}
       </h2>
 
       <ol className="mt-10 relative pl-8">
@@ -61,13 +64,13 @@ export function MobileJourney() {
               {s.n}
             </div>
             <div className="font-display font-black text-xl leading-tight tracking-tightest text-ink">
-              {s.title}
+              {t(s.title)}
             </div>
             <div className="font-hand text-base text-ink-soft leading-tight rotate-[-1deg]">
-              {s.subtitle}
+              {t(s.subtitle)}
             </div>
             <p className="mt-1 font-mono text-[11px] leading-snug text-ink-soft">
-              {s.body}
+              {t(s.body)}
             </p>
           </li>
         ))}
