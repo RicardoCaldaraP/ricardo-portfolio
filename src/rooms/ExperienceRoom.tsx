@@ -4,6 +4,7 @@ import { experience, type Experience } from '@/data/experience';
 import { Character } from '@/components/character';
 import { StraightArrow, DashedLine } from '@/components/illustrations/HandDrawn';
 import { clamp } from '@/animations/utils';
+import { useLang } from '@/i18n';
 
 /**
  * The Experience room. A long horizontal timeline. The character walks
@@ -15,6 +16,7 @@ export function ExperienceRoom() {
   const [facing, setFacing] = useState<'left' | 'right'>('right');
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
+  const { t } = useLang();
   const facingRef = useRef<'left' | 'right'>('right');
 
   const setP = (p: number) => {
@@ -91,7 +93,11 @@ export function ExperienceRoom() {
   const currentStopIdx = Math.round(currentStopFloat);
 
   return (
-    <Room title="Experience" subtitle="a short walking timeline" chapter="IV">
+    <Room
+      title={t({ en: 'Experience', pt: 'Experiência' })}
+      subtitle={t({ en: 'a short walking timeline', pt: 'uma linha do tempo pra percorrer' })}
+      chapter="IV"
+    >
       <div ref={trackRef} className="relative w-full h-full overflow-hidden">
         {/* Ground line — rendered first so cards / badges paint over it */}
         <div className="pointer-events-none absolute inset-x-0 top-[78%] h-[2px] bg-ink/25 z-0" />
@@ -149,9 +155,9 @@ export function ExperienceRoom() {
             }}
             data-cursor="EXPLORE"
             className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute hover:text-ink transition-colors"
-            aria-label="Previous"
+            aria-label={t({ en: 'Previous', pt: 'Anterior' })}
           >
-            ← prev
+            ← {t({ en: 'prev', pt: 'voltar' })}
           </button>
           <div className="flex items-center gap-3">
             {experience.map((exp, i) => (
@@ -160,7 +166,7 @@ export function ExperienceRoom() {
                 onClick={() => setP(i / trackLength)}
                 data-cursor="VIEW"
                 className="group flex flex-col items-center gap-2"
-                aria-label={`Go to ${exp.company}`}
+                aria-label={`${t({ en: 'Go to', pt: 'Ir para' })} ${exp.company}`}
               >
                 <div
                   className={`w-3 h-3 rounded-full border border-ink transition-all ${
@@ -184,15 +190,15 @@ export function ExperienceRoom() {
             }}
             data-cursor="EXPLORE"
             className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute hover:text-ink transition-colors"
-            aria-label="Next"
+            aria-label={t({ en: 'Next', pt: 'Próximo' })}
           >
-            next →
+            {t({ en: 'next', pt: 'avançar' })} →
           </button>
         </div>
 
         {/* Instructions bottom-right */}
         <div className="absolute bottom-8 right-10 font-hand text-lg text-ink-mute rotate-[-1deg] hidden md:block">
-          wheel or arrows to walk →
+          {t({ en: 'wheel or arrows to walk →', pt: 'role ou use as setas pra andar →' })}
         </div>
 
         {/* Progress hairline top */}
@@ -216,6 +222,8 @@ interface StopProps {
 }
 
 function TimelineStop({ exp, localProgress, isCurrent }: StopProps) {
+  const { t } = useLang();
+  const highlights = exp.highlights ? t(exp.highlights) : null;
   return (
     <div
       className="relative flex-shrink-0 flex flex-col justify-center px-6 md:px-24"
@@ -234,87 +242,117 @@ function TimelineStop({ exp, localProgress, isCurrent }: StopProps) {
         />
       </div>
 
-      {/* Content card — appears above the track, centered on the stop */}
+      {/* Content card — appears above the track, centered on the stop.
+          Stops with highlights get a second column so the card stays short
+          and the walking character passes through the gap between them. */}
       <div
-        className="mx-auto max-w-md w-full pointer-events-auto"
+        className={`mx-auto w-full pointer-events-auto ${
+          highlights ? 'max-w-md md:max-w-[1040px] md:grid md:grid-cols-2 md:gap-x-44' : 'max-w-md'
+        }`}
         style={{
           opacity: localProgress,
           transform: `translateY(${(1 - localProgress) * 20}px)`,
           transition: 'opacity 500ms var(--easing-out), transform 500ms var(--easing-out)',
         }}
       >
-        <div className="flex items-baseline gap-4 mb-2 md:mb-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute">
-            {exp.period}
-          </span>
-          <DashedLine style={{ width: 60, height: 4 }} />
-        </div>
-        <h3
-          className="font-display font-black leading-[0.9] tracking-tightest text-ink"
-          style={{ fontSize: 'clamp(2.4rem, 6vw, 5rem)' }}
-        >
-          {exp.company}
-        </h3>
-        <div className="font-hand text-2xl text-ink-soft rotate-[-1deg] mt-2">
-          {exp.role}
-        </div>
-        <p className="mt-5 font-display text-lg text-ink-soft leading-snug max-w-md">
-          {exp.context}
-        </p>
-
-        {exp.quote && (
-          <p className="mt-3 font-hand text-2xl text-ink leading-snug rotate-[-1deg] max-w-md">
-            "{exp.quote}"
-          </p>
-        )}
-
-        {exp.tools.length > 0 && (
-          <div className="mt-5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute mb-2">
-              tools & tech
-            </div>
-            <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
-              {exp.tools.map((t) => (
-                <span key={t} className="border border-ink/25 px-2 py-1 rounded-[2px] text-ink-soft">
-                  {t}
-                </span>
-              ))}
-            </div>
+        <div>
+          <div className="flex items-baseline gap-4 mb-2 md:mb-3">
+            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute">
+              {t(exp.period)}
+            </span>
+            <DashedLine style={{ width: 60, height: 4 }} />
           </div>
-        )}
-
-        {/* Company badge — the logo pinned to the sketchbook page */}
-        {exp.logo && (
-          <div
-            className="hidden md:block mt-6 max-w-md relative z-20"
-            style={{ transform: 'rotate(-1.4deg)' }}
+          <h3
+            className="font-display font-black leading-[0.9] tracking-tightest text-ink"
+            style={{ fontSize: 'clamp(2.4rem, 6vw, 5rem)' }}
           >
+            {exp.company}
+          </h3>
+          <div className="font-hand text-2xl text-ink-soft rotate-[-1deg] mt-2">
+            {t(exp.role)}
+          </div>
+          <p className="mt-5 font-display text-lg text-ink-soft leading-snug max-w-md">
+            {t(exp.context)}
+          </p>
+
+          {exp.quote && !highlights && (
+            <p className="mt-3 font-hand text-2xl text-ink leading-snug rotate-[-1deg] max-w-md">
+              "{t(exp.quote)}"
+            </p>
+          )}
+
+          {exp.tools.length > 0 && (
+            <div className="mt-5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute mb-2">
+                {t({ en: 'tools & tech', pt: 'ferramentas e tecnologias' })}
+              </div>
+              <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
+                {exp.tools.map((tool) => (
+                  <span key={tool} className="border border-ink/25 px-2 py-1 rounded-[2px] text-ink-soft">
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Company badge — the logo pinned to the sketchbook page */}
+          {exp.logo && !highlights && (
             <div
-              className="border border-ink/25 p-6 flex items-center justify-center"
-              style={{
-                filter: 'url(#paper-shadow)',
-                minHeight: 120,
-                // Opaque paper background so transparent logos never let
-                // the world ground line show through.
-                backgroundColor: 'var(--paper-light)',
-              }}
+              className="hidden md:block mt-6 max-w-md relative z-20"
+              style={{ transform: 'rotate(-1.4deg)' }}
             >
+              <div
+                className="border border-ink/25 p-6 flex items-center justify-center"
+                style={{
+                  filter: 'url(#paper-shadow)',
+                  minHeight: 120,
+                  // Opaque paper background so transparent logos never let
+                  // the world ground line show through.
+                  backgroundColor: 'var(--paper-light)',
+                }}
+              >
+                <img
+                  src={exp.logo}
+                  alt={`${exp.company} logo`}
+                  className="max-h-20 w-auto object-contain"
+                  draggable={false}
+                />
+              </div>
+              {/* Piece of tape holding the badge to the page */}
+              <div
+                className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-4 border border-ink/40"
+                style={{
+                  filter: 'url(#hand-wobble)',
+                  backgroundColor: 'rgba(232, 200, 91, 0.7)',
+                }}
+                aria-hidden="true"
+              />
+            </div>
+          )}
+        </div>
+
+        {highlights && (
+          <div className="hidden md:block md:self-center">
+            {exp.logo && (
               <img
                 src={exp.logo}
                 alt={`${exp.company} logo`}
-                className="max-h-20 w-auto object-contain"
+                className="hidden md:block h-10 w-auto object-contain mb-5"
                 draggable={false}
               />
+            )}
+            <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute mb-3">
+              {t({ en: 'some of what I built', pt: 'algumas coisas que eu fiz' })}
             </div>
-            {/* Piece of tape holding the badge to the page */}
-            <div
-              className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-4 border border-ink/40"
-              style={{
-                filter: 'url(#hand-wobble)',
-                backgroundColor: 'rgba(232, 200, 91, 0.7)',
-              }}
-              aria-hidden="true"
-            />
+            <ul className="space-y-2 font-display text-[15px] leading-snug text-ink-soft">
+              {highlights.map((h) => (
+                <li key={h} className="flex gap-3">
+                  <span className="text-ink font-mono">·</span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

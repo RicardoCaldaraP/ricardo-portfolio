@@ -1,6 +1,7 @@
 import { Chapter } from '@/world/Chapter';
 import { site } from '@/data/site';
 import { StraightArrow } from '@/components/illustrations/HandDrawn';
+import { useLang } from '@/i18n';
 
 /**
  * Chapter 08 — clipboard with two action buttons. If site.resume.href is
@@ -8,7 +9,8 @@ import { StraightArrow } from '@/components/illustrations/HandDrawn';
  * takes their place.
  */
 export function ResumeChapter() {
-  const href = site.resume.href;
+  const { t } = useLang();
+  const href = site.resume.href ? t(site.resume.href) : null;
   const ready = href !== null;
 
   return (
@@ -16,7 +18,7 @@ export function ResumeChapter() {
       <div className="absolute top-[9vh] left-[6vw] flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-mute">
         <span className="text-ink">Ch.08</span>
         <span className="h-[1px] w-16 bg-ink/25" />
-        <span className="hidden md:inline">paper</span>
+        <span className="hidden md:inline">{t({ en: 'paper', pt: 'papel' })}</span>
       </div>
 
       <div className="absolute top-[16vh] left-1/2 -translate-x-1/2 w-full max-w-[92vw] md:max-w-[560px] px-4 md:px-6">
@@ -24,7 +26,7 @@ export function ResumeChapter() {
           className="font-display font-black leading-[0.9] tracking-tightest text-ink text-center"
           style={{ fontSize: 'clamp(2rem, 5vw, 4rem)' }}
         >
-          Read the paper version.
+          {t({ en: 'Read the paper version.', pt: 'Leia a versão em papel.' })}
         </h2>
 
         <div className="relative mt-8 md:mt-10">
@@ -39,15 +41,15 @@ export function ResumeChapter() {
             style={{ filter: 'url(#hand-wobble)' }}
           >
             <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-ink-mute">
-              curriculum
+              {t({ en: 'curriculum', pt: 'currículo' })}
             </div>
             <div className="font-display text-xl md:text-2xl text-ink leading-snug">
               Ricardo Caldara Pinto
             </div>
             <div className="font-mono text-[10px] md:text-[11px] text-ink-soft leading-relaxed">
-              CS · UVV · Vila Velha, ES
+              {t({ en: 'CS', pt: 'CC' })} · UVV · Vila Velha, ES
               <br />
-              intern at Vale — automation & internal tooling.
+              {t({ en: 'intern at Vale — automation & internal tooling.', pt: 'estagiário na Vale — automação e ferramentas internas.' })}
             </div>
 
             <div className="pt-3 grid grid-cols-1 gap-3">
@@ -61,7 +63,7 @@ export function ResumeChapter() {
                   ready ? 'hover:-translate-y-1' : 'opacity-60 cursor-default'
                 }`}
               >
-                <span>View resume</span>
+                <span>{t({ en: 'View resume', pt: 'Ver currículo' })}</span>
                 <StraightArrow style={{ width: 50, height: 16 }} />
               </a>
               <a
@@ -73,14 +75,14 @@ export function ResumeChapter() {
                   ready ? 'hover:-translate-y-1' : 'opacity-60 cursor-default'
                 }`}
               >
-                <span>Download CV</span>
+                <span>{t({ en: 'Download CV', pt: 'Baixar currículo' })}</span>
                 <StraightArrow color="#faf6ea" style={{ width: 50, height: 16 }} />
               </a>
             </div>
 
             {!ready && (
               <p className="font-hand text-lg text-ink-mute rotate-[-1deg] pt-1">
-                (still redrawing this one.)
+                {t({ en: '(still redrawing this one.)', pt: '(ainda redesenhando este.)' })}
               </p>
             )}
           </div>

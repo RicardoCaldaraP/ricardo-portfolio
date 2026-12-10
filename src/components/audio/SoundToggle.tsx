@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { sound, installAudioUnlock } from '@/lib/sound';
+import { useLang } from '@/i18n';
 
 const SFX_KEY = 'rc-sound-enabled';
 const MUSIC_KEY = 'rc-music-enabled';
@@ -52,6 +53,7 @@ export function SoundToggle() {
   const [musicOn, setMusicOn] = useState(readInitialMusic);
   const [volume, setVolume] = useState(readInitialVolume);
   const [hovered, setHovered] = useState(false);
+  const { t } = useLang();
   const sfxMounted = useRef(false);
   const musicMounted = useRef(false);
   const volumeMounted = useRef(false);
@@ -121,7 +123,7 @@ export function SoundToggle() {
         <div className="max-w-[260px] text-right font-mono text-[9px] uppercase tracking-[0.18em] text-ink-mute leading-relaxed pb-1">
           <span className="normal-case tracking-normal font-hand text-sm">"Cabin Retreat"</span>
           <br />
-          Music by{' '}
+          {t({ en: 'Music by', pt: 'Música de' })}{' '}
           <a
             href="https://pixabay.com/users/turning_pages-50915814/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=487558"
             target="_blank"
@@ -131,7 +133,7 @@ export function SoundToggle() {
           >
             Turning Pages
           </a>
-          {' from '}
+          {t({ en: ' from ', pt: ' no ' })}
           <a
             href="https://pixabay.com/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=487558"
             target="_blank"
@@ -173,7 +175,7 @@ export function SoundToggle() {
             max={100}
             value={Math.round(volume * 100)}
             onChange={(e) => setVolume(Number(e.target.value) / 100)}
-            aria-label="Music volume"
+            aria-label={t({ en: 'Music volume', pt: 'Volume da música' })}
             className="volume-slider flex-1 h-1 rounded-full appearance-none cursor-none"
             tabIndex={expanded ? 0 : -1}
           />
@@ -186,10 +188,10 @@ export function SoundToggle() {
         <button
           type="button"
           onClick={() => setMusicOn((v) => !v)}
-          aria-label={musicOn ? 'Music on — click to stop' : 'Music off — click to play'}
+          aria-label={musicOn ? t({ en: 'Music on — click to stop', pt: 'Música ligada — clique para parar' }) : t({ en: 'Music off — click to play', pt: 'Música desligada — clique para tocar' })}
           aria-pressed={musicOn}
           data-cursor="EXPLORE"
-          title="Ambient music"
+          title={t({ en: 'Ambient music', pt: 'Música ambiente' })}
           className="absolute top-0 right-0 w-11 h-11 flex items-center justify-center text-ink hover:bg-paper-light rounded-full transition-colors"
         >
           {musicOn ? <MusicOnIcon /> : <MusicOffIcon />}
@@ -200,10 +202,10 @@ export function SoundToggle() {
       <button
         type="button"
         onClick={() => setSfxOn((v) => !v)}
-        aria-label={sfxOn ? 'Sound effects on — click to mute' : 'Sound effects off — click to enable'}
+        aria-label={sfxOn ? t({ en: 'Sound effects on — click to mute', pt: 'Efeitos sonoros ligados — clique para silenciar' }) : t({ en: 'Sound effects off — click to enable', pt: 'Efeitos sonoros desligados — clique para ligar' })}
         aria-pressed={sfxOn}
         data-cursor="EXPLORE"
-        title="Sound effects"
+        title={t({ en: 'Sound effects', pt: 'Efeitos sonoros' })}
         className="w-10 h-10 md:w-11 md:h-11 flex items-center justify-center bg-paper-light/80 backdrop-blur-sm border border-ink/30 rounded-full text-ink hover:bg-paper-light hover:border-ink transition-colors"
         style={{ filter: 'url(#hand-wobble)' }}
       >

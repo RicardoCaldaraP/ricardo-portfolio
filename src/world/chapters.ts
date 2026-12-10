@@ -22,6 +22,19 @@ export const CHAPTERS = [
 ] as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]['id'];
+
+/** Portuguese chapter labels (the English ones live in CHAPTERS). */
+export const CHAPTER_LABELS_PT: Record<ChapterId, string> = {
+  hero: 'Início',
+  intro: 'Quem',
+  projects: 'Projetos',
+  experience: 'Experiência',
+  skills: 'Habilidades',
+  experiments: 'Experimentos',
+  journey: 'Trajetória',
+  resume: 'Currículo',
+  contact: 'Contato',
+};
 export type ChapterKind = (typeof CHAPTERS)[number]['kind'];
 export type ChapterAlign = (typeof CHAPTERS)[number]['align'];
 

@@ -2,31 +2,32 @@ import { Character } from '@/components/character';
 import { site } from '@/data/site';
 import { Arrow } from '@/components/illustrations/HandDrawn';
 import { MobileSection } from './MobileSection';
+import { useLang } from '@/i18n';
 
 export function MobileContact() {
+  const { t } = useLang();
   return (
     <MobileSection
       id="contact-section"
       chapterId="contact"
       className="min-h-[100svh] flex flex-col justify-between py-16 px-6"
-      ariaLabel="Contact"
+      ariaLabel={t({ en: 'Contact', pt: 'Contato' })}
     >
       <div>
         <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.3em] text-ink-mute">
           <span className="text-ink">Ch.09</span>
           <span className="h-[1px] w-10 bg-ink/25" />
-          <span>end</span>
+          <span>{t({ en: 'end', pt: 'fim' })}</span>
         </div>
 
         <h2
           className="mt-5 font-display font-black leading-[0.86] tracking-tightest text-ink"
           style={{ fontSize: 'clamp(2.4rem, 12vw, 4rem)' }}
         >
-          Let's build
-          <br />
-          something
-          <br />
-          <span className="italic font-medium">together.</span>
+          {t({
+            en: <>Let's build<br />something<br /><span className="italic font-medium">together.</span></>,
+            pt: <>Bora construir<br />algo<br /><span className="italic font-medium">juntos.</span></>,
+          })}
         </h2>
       </div>
 
@@ -36,7 +37,7 @@ export function MobileContact() {
           style={{ filter: 'url(#hand-wobble)' }}
         >
           <div className="font-mono text-[9px] uppercase tracking-[0.28em] text-ink-mute">
-            reach out
+            {t({ en: 'reach out', pt: 'fale comigo' })}
           </div>
           <div className="mt-3 space-y-3">
             <a
@@ -77,7 +78,7 @@ export function MobileContact() {
 
       <div className="mt-6 flex flex-col gap-1 font-mono text-[9px] uppercase tracking-[0.28em] text-ink-mute border-t border-ink/15 pt-4">
         <span>© {site.year} {site.fullName}</span>
-        <span>designed & built by hand · {site.location}</span>
+        <span>{t({ en: 'designed & built by hand', pt: 'desenhado e feito à mão' })} · {t(site.location)}</span>
       </div>
     </MobileSection>
   );

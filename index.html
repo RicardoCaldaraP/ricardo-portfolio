@@ -13,20 +13,27 @@
       content="A hand-drawn interactive portfolio — walk with Ricardo Caldara across a paper world of code, sketches and small projects."
     />
     <meta name="author" content="Ricardo Caldara Pinto" />
+    <link rel="canonical" href="https://www.ricardocaldara.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.ricardocaldara.com/?lang=en" />
+    <link rel="alternate" hreflang="pt-BR" href="https://www.ricardocaldara.com/?lang=pt" />
+    <link rel="alternate" hreflang="x-default" href="https://www.ricardocaldara.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ricardo Caldara" />
+    <meta property="og:url" content="https://www.ricardocaldara.com/" />
     <meta property="og:title" content="Ricardo Caldara — a hand-drawn portfolio" />
     <meta
       property="og:description"
       content="Walk with Ricardo through a paper world of code, sketches and small projects."
     />
-    <meta property="og:image" content="/og.png" />
+    <meta property="og:image" content="https://www.ricardocaldara.com/og.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Ricardo Caldara — hand-drawn portfolio" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -35,7 +42,7 @@
       name="twitter:description"
       content="Walk with Ricardo through a paper world of code, sketches and small projects."
     />
-    <meta name="twitter:image" content="/og.png" />
+    <meta name="twitter:image" content="https://www.ricardocaldara.com/og.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,6 +53,58 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:680px;margin:48px auto;padding:0 24px;font-family:Georgia,serif;color:#141210;background:#f2ede1;line-height:1.5">
+        <h1>Ricardo Caldara Pinto</h1>
+        <p><strong>Software · Automation · Creative Technology</strong> — Vila Velha, ES, Brazil.</p>
+        <p>I build software, small automations and digital experiments. Computer Science student at UVV and software / automation intern at Vale, where I build internal tools with Power Apps, SharePoint, Power BI, Power Automate and PHP.</p>
+        <p lang="pt-BR">Crio software, pequenas automações e experimentos digitais. Estudante de Ciência da Computação na UVV e estagiário de software / automação na Vale, onde desenvolvo ferramentas internas com Power Apps, SharePoint, Power BI, Power Automate e PHP.</p>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="https://concursocapixaba.com.br">Concurso Capixaba</a> — every open public exam in Espírito Santo, with deadlines checked at the official source and e-mail alerts.</li>
+          <li><a href="https://lenshigor.vercel.app/">Lenshigor</a> — a cinematic photography portfolio with a Three.js hero and a Supabase admin area.</li>
+          <li><a href="https://bleek-sigma.vercel.app/">Bleek</a> — a marketplace for creative services with realtime chat.</li>
+          <li><a href="https://cineza-seven.vercel.app/">Cineza</a> — a movie discovery platform built on the TMDB API.</li>
+        </ul>
+        <h2>Experience</h2>
+        <ul>
+          <li>Vale — Software / Automation Intern (Feb 2026 — present)</li>
+          <li>Nexa — IT Support (Jun 2025 — Nov 2025)</li>
+          <li>CREA-ES — IT Intern (Apr 2024 — Jun 2025)</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>
+          <a href="mailto:rcaldarap@gmail.com">rcaldarap@gmail.com</a> ·
+          <a href="https://github.com/RicardoCaldaraP">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/ricardo-caldara-pinto/">LinkedIn</a> ·
+          <a href="/assets/resume/ricardo-caldara-cv-en.pdf">Resume (EN)</a> ·
+          <a href="/assets/resume/ricardo-caldara-cv.pdf">Currículo (PT)</a>
+        </p>
+        <p>This site is an interactive sketchbook — turn on JavaScript to walk through it.</p>
+      </main>
+    </noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ricardo Caldara Pinto",
+        "alternateName": "Ricardo Caldara",
+        "url": "https://www.ricardocaldara.com/",
+        "image": "https://www.ricardocaldara.com/og.png",
+        "jobTitle": "Software / Automation Intern",
+        "worksFor": { "@type": "Organization", "name": "Vale" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Universidade Vila Velha" },
+          { "@type": "EducationalOrganization", "name": "Instituto Federal do Espírito Santo" }
+        ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Vila Velha", "addressRegion": "ES", "addressCountry": "BR" },
+        "email": "mailto:rcaldarap@gmail.com",
+        "sameAs": [
+          "https://github.com/RicardoCaldaraP",
+          "https://www.linkedin.com/in/ricardo-caldara-pinto/"
+        ]
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

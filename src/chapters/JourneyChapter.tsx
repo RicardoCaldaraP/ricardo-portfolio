@@ -1,10 +1,11 @@
 import { Chapter } from '@/world/Chapter';
+import { useLang, type L } from '@/i18n';
 
 interface Stop {
   n: string;
-  title: string;
-  subtitle: string;
-  body: string;
+  title: L;
+  subtitle: L;
+  body: L;
   x: number;
   y: number;
 }
@@ -14,12 +15,60 @@ interface Stop {
  * rise toward the end — the "arrival" beat lands at the last stop.
  */
 const STOPS: Stop[] = [
-  { n: '01', title: 'Curiosity',   subtitle: 'Robotics & Automation',       x: 90,  y: 100, body: 'Technical school at IFES — industrial automation and robotics. Where the "I wonder how this works" started to turn into "I want to build one."' },
-  { n: '02', title: 'First IT',    subtitle: 'Learning how things break',    x: 290, y: 90,  body: 'CREA-ES — users, access, internal systems, day-to-day support. First Python automations for repetitive tasks.' },
-  { n: '03', title: 'Systems',     subtitle: 'Seeing the bigger picture',    x: 490, y: 78,  body: 'Nexa — Microsoft 365, Active Directory, Exchange, endpoints. A corporate IT environment at scale.' },
-  { n: '04', title: 'Automation',  subtitle: 'Making repetitive work disappear', x: 690, y: 65, body: 'Vale — Power Apps, SharePoint, Power BI, Power Query, Power Automate, PHP tools — turning manual workflows into things people actually use.' },
-  { n: '05', title: 'Development', subtitle: 'Building things from scratch', x: 890, y: 48, body: 'React, TypeScript, Next.js, REST APIs, databases. Cineza, Bleek, Lenshigor — small products that shipped.' },
-  { n: '06', title: 'Next',        subtitle: 'More software. Less repetition.', x: 1090, y: 28, body: 'Building software that solves real problems — with enough curiosity to keep exploring what comes next.' },
+  {
+    n: '01', x: 90, y: 100,
+    title: { en: 'Curiosity', pt: 'Curiosidade' },
+    subtitle: { en: 'Robotics & Automation', pt: 'Robótica e automação' },
+    body: {
+      en: 'Technical school at IFES — industrial automation and robotics. Where the "I wonder how this works" started to turn into "I want to build one."',
+      pt: 'Curso técnico no IFES — automação industrial e robótica. Onde o "como será que isso funciona?" começou a virar "quero construir um".',
+    },
+  },
+  {
+    n: '02', x: 290, y: 90,
+    title: { en: 'First IT', pt: 'Primeiro emprego em TI' },
+    subtitle: { en: 'Learning how things break', pt: 'Aprendendo como as coisas quebram' },
+    body: {
+      en: 'CREA-ES — users, access, internal systems, day-to-day support. First Python automations for repetitive tasks.',
+      pt: 'CREA-ES — usuários, acessos, sistemas internos, suporte no dia a dia. Primeiras automações em Python para tarefas repetitivas.',
+    },
+  },
+  {
+    n: '03', x: 490, y: 78,
+    title: { en: 'Systems', pt: 'Sistemas' },
+    subtitle: { en: 'Seeing the bigger picture', pt: 'Vendo o todo' },
+    body: {
+      en: 'Nexa — Microsoft 365, Active Directory, Exchange, endpoints. A corporate IT environment at scale.',
+      pt: 'Nexa — Microsoft 365, Active Directory, Exchange, estações de trabalho. TI corporativa em escala.',
+    },
+  },
+  {
+    n: '04', x: 690, y: 65,
+    title: { en: 'Automation', pt: 'Automação' },
+    subtitle: { en: 'Making repetitive work disappear', pt: 'Fazendo o trabalho repetitivo sumir' },
+    body: {
+      en: 'Vale — Power Apps, SharePoint, Power BI, Power Query, Power Automate, PHP tools — turning manual workflows into things people actually use.',
+      pt: 'Vale — Power Apps, SharePoint, Power BI, Power Query, Power Automate, ferramentas em PHP — transformando processos manuais em coisas que as pessoas usam de verdade.',
+    },
+  },
+  {
+    n: '05', x: 890, y: 48,
+    title: { en: 'Development', pt: 'Desenvolvimento' },
+    subtitle: { en: 'Building things from scratch', pt: 'Construindo do zero' },
+    body: {
+      en: 'React, TypeScript, Next.js, REST APIs, databases. Cineza, Bleek, Lenshigor, Concurso Capixaba — small products that shipped.',
+      pt: 'React, TypeScript, Next.js, APIs REST, bancos de dados. Cineza, Bleek, Lenshigor, Concurso Capixaba — pequenos produtos que foram pro ar.',
+    },
+  },
+  {
+    n: '06', x: 1090, y: 28,
+    title: { en: 'Next', pt: 'Próximo' },
+    subtitle: { en: 'More software. Less repetition.', pt: 'Mais software. Menos repetição.' },
+    body: {
+      en: 'Building software that solves real problems — with enough curiosity to keep exploring what comes next.',
+      pt: 'Construir software que resolve problemas reais — com curiosidade suficiente pra continuar explorando o que vem depois.',
+    },
+  },
 ];
 
 /**
@@ -44,21 +93,23 @@ function buildRoadPath(): string {
 const ROAD_D = buildRoadPath();
 
 export function JourneyChapter() {
+  const { t } = useLang();
   return (
     <Chapter id="journey" className="relative">
       <div className="absolute top-[9vh] left-[6vw] flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-mute">
         <span className="text-ink">Ch.07</span>
         <span className="h-[1px] w-16 bg-ink/25" />
-        <span>the road so far</span>
+        <span>{t({ en: 'the road so far', pt: 'o caminho até aqui' })}</span>
       </div>
 
       <h2
         className="absolute top-[14vh] left-[6vw] font-display font-black leading-[0.9] tracking-tightest text-ink"
         style={{ fontSize: 'clamp(2.4rem, 6vw, 5rem)' }}
       >
-        one foot
-        <br />
-        <span className="italic font-medium">in front of the other.</span>
+        {t({
+          en: <>one foot<br /><span className="italic font-medium">in front of the other.</span></>,
+          pt: <>um passo<br /><span className="italic font-medium">de cada vez.</span></>,
+        })}
       </h2>
 
       <div
@@ -99,13 +150,13 @@ export function JourneyChapter() {
                 className="font-display font-black text-ink leading-tight tracking-tightest"
                 style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.35rem)' }}
               >
-                {s.title}
+                {t(s.title)}
               </span>
               <span className="font-hand text-base md:text-lg text-ink-soft leading-tight rotate-[-1deg]">
-                {s.subtitle}
+                {t(s.subtitle)}
               </span>
               <p className="font-mono text-[10px] leading-snug text-ink-soft mt-1">
-                {s.body}
+                {t(s.body)}
               </p>
             </div>
           ))}
