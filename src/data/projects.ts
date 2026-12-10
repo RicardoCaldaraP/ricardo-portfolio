@@ -63,7 +63,7 @@ export const projects: readonly Project[] = [
     github: 'https://github.com/RicardoCaldaraP/bleek',
     live: 'https://bleek-sigma.vercel.app/',
     image: '/assets/projects/bleek/how-it-works.png',
-    status: 'live',
+    status: 'in-progress',
   },
   {
     slug: 'lenshigor',
